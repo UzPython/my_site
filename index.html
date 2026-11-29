@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UzbPython212 — Backend Dasturchi</title>
+  <meta name="description" content="Python backend dasturchi. Telegram kanal: Python dasturlash 2026. Instagram: backenddasturchi." />
+  <meta name="theme-color" content="#0a0b10" />
+
+  <!-- Open Graph (Telegram / Instagram'da link chiroyli chiqishi uchun) -->
+  <meta property="og:title" content="UzbPython212 — Backend Dasturchi" />
+  <meta property="og:description" content="Saytlarning ichki qismi (backend) va Telegram botlar. Python, Django, FastAPI. Kanalimga qo'shiling!" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0b10'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffd43b' font-family='monospace' font-weight='bold'>&gt;_</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Yuklanish ekrani -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-box">
+      <p class="loader-line" id="loader-text"></p>
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+      <p class="loader-pct"><span id="loader-pct">0</span>%</p>
+    </div>
+  </div>
+
+  <!-- Scroll indikatori -->
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+  <!-- Fon effektlari -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Toast xabar -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Tepaga qaytish -->
+  <button class="to-top" id="to-top" aria-label="Tepaga qaytish">↑</button>
+
+  <!-- Navigatsiya -->
+  <header class="nav">
+    <a href="#" class="logo"><span class="logo-bracket">&gt;_</span> UzbPython212</a>
+    <button class="burger" aria-label="Menyu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="#about">Men haqimda</a>
+      <a href="#skills">Ko'nikmalar</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#links">Ijtimoiy tarmoqlar</a>
+      <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener" class="nav-cta">Kanalga qo'shilish</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="badge"><span class="dot"></span> Yangi loyihalarga ochiqman</p>
+        <h1>
+          Salom, men<br />
+          <span class="gradient-text word-swap" id="word-swap">Backend</span> dasturchiman
+        </h1>
+        <p class="typing-line">
+          <span class="prompt">$</span> <span id="typed"></span><span class="caret">|</span>
+        </p>
+        <p class="hero-sub">
+          <strong>Saytlarning ichki qismini (backend)</strong> va <strong>Telegram botlar</strong> yarataman:
+          server, ma'lumotlar bazasi, API va admin panel. Telegram kanalimda esa dasturlashni noldan o'rgataman.
+        </p>
+        <div class="hero-buttons">
+          <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            Telegram kanal
+          </a>
+          <a href="https://www.instagram.com/backenddasturchi/" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
+            Instagram
+          </a>
+          <a href="https://github.com/UzPython" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Terminal oynasi -->
+      <div class="terminal tilt hero-terminal">
+        <div class="terminal-bar">
+          <span class="tb-dot red"></span><span class="tb-dot yellow"></span><span class="tb-dot green"></span>
+          <span class="terminal-title">men.py</span>
+        </div>
+<pre class="code"><code><span class="c-key">class</span> <span class="c-cls">Dasturchi</span>:
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(<span class="c-self">self</span>):
+        <span class="c-self">self</span>.username = <span class="c-str">"@UzbPython212"</span>
+        <span class="c-self">self</span>.rol = <span class="c-str">"Backend Developer"</span>
+        <span class="c-self">self</span>.til = [<span class="c-str">"Python"</span>, <span class="c-str">"SQL"</span>]
+        <span class="c-self">self</span>.stack = [
+            <span class="c-str">"Django"</span>, <span class="c-str">"FastAPI"</span>,
+            <span class="c-str">"Aiogram"</span>, <span class="c-str">"PostgreSQL"</span>,
+        ]
+
+    <span class="c-key">def</span> <span class="c-fn">kanal</span>(<span class="c-self">self</span>):
+        <span class="c-key">return</span> <span class="c-str">"t.me/python_dasturlash_2026"</span>
+
+    <span class="c-key">def</span> <span class="c-fn">github</span>(<span class="c-self">self</span>):
+        <span class="c-key">return</span> <span class="c-str">"github.com/UzPython"</span>
+
+<span class="c-cmt"># 🚀 kod yozishni boshlaymiz!</span>
+men = <span class="c-cls">Dasturchi</span>()</code></pre>
+      </div>
+    </section>
+
+    <!-- Statistika lentasi -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Python</span><span>✦</span><span>Django</span><span>✦</span><span>FastAPI</span><span>✦</span>
+        <span>Telegram Bot</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Docker</span><span>✦</span>
+        <span>REST API</span><span>✦</span><span>Redis</span><span>✦</span><span>Git</span><span>✦</span>
+        <span>Python</span><span>✦</span><span>Django</span><span>✦</span><span>FastAPI</span><span>✦</span>
+        <span>Telegram Bot</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Docker</span><span>✦</span>
+        <span>REST API</span><span>✦</span><span>Redis</span><span>✦</span><span>Git</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- MEN HAQIMDA -->
+    <section id="about" class="section">
+      <h2 class="section-title reveal"><span class="num">01.</span> <span data-scramble>Men haqimda</span></h2>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <p>
+            Men <strong>Python backend dasturchiman</strong>. Ya'ni <strong>saytlarning ichki qismini</strong> qilaman:
+            foydalanuvchi ko'rmaydigan, lekin hamma narsani boshqaradigan server, API'lar va ma'lumotlar bazasi.
+            Bundan tashqari <strong>Telegram botlar</strong> ham yarataman.
+          </p>
+          <p>
+            Bilganlarimni boshqalar bilan bo'lishishni yaxshi ko'raman, shuning uchun
+            <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener">Telegram kanalimda</a>
+            va <a href="https://www.instagram.com/backenddasturchi/" target="_blank" rel="noopener">Instagram'da</a>
+            Python darslari, maslahatlar va loyihalar ulashaman.
+          </p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><span class="stat-num" data-count="50">0</span><span class="stat-plus">+</span><p>Loyihalar</p></div>
+          <div class="stat"><span class="stat-num" data-count="20">0</span><span class="stat-plus">+</span><p>Telegram botlar</p></div>
+          <div class="stat"><span class="stat-num" data-count="100">0</span><span class="stat-plus">%</span><p>Python ishqibozi</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KO'NIKMALAR -->
+    <section id="skills" class="section">
+      <h2 class="section-title reveal"><span class="num">02.</span> <span data-scramble>Ko'nikmalar</span></h2>
+      <div class="skills-grid">
+        <div class="skill-card reveal tilt">
+          <div class="skill-icon">🐍</div>
+          <h3>Python</h3>
+          <p>Toza, o'qiladigan va tez ishlaydigan kod. OOP, async, typing.</p>
+        </div>
+        <div class="skill-card reveal tilt">
+          <div class="skill-icon">⚡</div>
+          <h3>Django &amp; FastAPI</h3>
+          <p>REST API, admin panel, autentifikatsiya, tezkor backend servislar.</p>
+        </div>
+        <div class="skill-card reveal tilt">
+          <div class="skill-icon">🤖</div>
+          <h3>Telegram botlar</h3>
+          <p>Aiogram yordamida to'lov, menyu va admin panelli botlar.</p>
+        </div>
+        <div class="skill-card reveal tilt">
+          <div class="skill-icon">🗄️</div>
+          <h3>Ma'lumotlar bazasi</h3>
+          <p>PostgreSQL, SQLite, Redis — to'g'ri arxitektura va optimizatsiya.</p>
+        </div>
+        <div class="skill-card reveal tilt">
+          <div class="skill-icon">🐳</div>
+          <h3>Docker &amp; Deploy</h3>
+          <p>Loyihalarni serverga chiqarish, Linux, Nginx, CI/CD.</p>
+        </div>
+        <div class="skill-card reveal tilt">
+          <div class="skill-icon">📚</div>
+          <h3>O'rgatish</h3>
+          <p>Murakkab mavzularni oddiy tilda tushuntiraman — kanalimda.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JONLI TERMINAL -->
+    <section id="terminal" class="section">
+      <h2 class="section-title reveal"><span class="num">03.</span> <span data-scramble>Jonli terminal</span></h2>
+      <p class="section-sub reveal">Buyruq yozib ko'ring 👇 &nbsp;<code>help</code> deb yozsangiz, hamma buyruqlar chiqadi.</p>
+      <div class="terminal live-term reveal" id="live-term">
+        <div class="terminal-bar">
+          <span class="tb-dot red"></span><span class="tb-dot yellow"></span><span class="tb-dot green"></span>
+          <span class="terminal-title">uzbpython212@server: ~</span>
+        </div>
+        <div class="term-body" id="term-body">
+          <div id="term-output"></div>
+          <form class="term-input-line" id="term-form" autocomplete="off">
+            <label for="term-input"><span class="t-user">uzbpython212</span><span class="t-muted">@</span><span class="t-host">server</span><span class="t-muted">:~$</span></label>
+            <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal buyrug'i" />
+          </form>
+        </div>
+        <div class="term-chips">
+          <button type="button" data-cmd="help">help</button>
+          <button type="button" data-cmd="whoami">whoami</button>
+          <button type="button" data-cmd="skills">skills</button>
+          <button type="button" data-cmd="telegram">telegram</button>
+          <button type="button" data-cmd="instagram">instagram</button>
+          <button type="button" data-cmd="github">github</button>
+          <button type="button" data-cmd="contact">contact</button>
+          <button type="button" data-cmd="joke">joke</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IJTIMOIY TARMOQLAR -->
+    <section id="links" class="section">
+      <h2 class="section-title reveal"><span class="num">04.</span> <span data-scramble>Meni kuzatib boring</span></h2>
+      <div class="links-grid">
+        <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener" class="link-card tg reveal">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          </div>
+          <div class="link-body">
+            <span class="link-label">Telegram kanal</span>
+            <span class="link-handle">@python_dasturlash_2026</span>
+            <span class="link-desc">Python darslari, kodlar va yangiliklar</span>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+
+        <a href="https://www.instagram.com/backenddasturchi/" target="_blank" rel="noopener" class="link-card ig reveal">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
+          </div>
+          <div class="link-body">
+            <span class="link-label">Instagram</span>
+            <span class="link-handle">@backenddasturchi</span>
+            <span class="link-desc">Reels, maslahatlar va backend sirlari</span>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+
+        <a href="https://github.com/UzPython" target="_blank" rel="noopener" class="link-card gh reveal">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/></svg>
+          </div>
+          <div class="link-body">
+            <span class="link-label">GitHub</span>
+            <span class="link-handle">@UzPython</span>
+            <span class="link-desc">Loyihalarim, botlar va ochiq kodlar</span>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+
+        <a href="https://t.me/UzbPython212" target="_blank" rel="noopener" class="link-card me reveal">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2zm4-6H7V6h10v2z"/></svg>
+          </div>
+          <div class="link-body">
+            <span class="link-label">Menga yozing</span>
+            <span class="link-handle">@UzbPython212</span>
+            <span class="link-desc">Buyurtma, savol yoki hamkorlik uchun</span>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta reveal" id="cta">
+      <h2>Birgalikda <span class="gradient-text">kod yozamizmi?</span></h2>
+      <p>Python o'rganmoqchimisiz yoki loyihangiz uchun backend kerakmi — yozing!</p>
+      <div class="cta-buttons">
+        <a href="https://t.me/UzbPython212" target="_blank" rel="noopener" class="btn btn-primary btn-big magnetic">@UzbPython212 ga yozish</a>
+        <button type="button" class="btn btn-ghost btn-big magnetic" id="copy-btn" data-copy="@UzbPython212">📋 Username nusxalash</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> UzbPython212 · <span class="mono">print("Rahmat! 💛")</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
