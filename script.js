@@ -317,7 +317,7 @@ const LINKS = {
   telegram: "https://t.me/python_dasturlash_2026",
   instagram: "https://www.instagram.com/whiskerai.lab/reels/",
   github: "https://github.com/UzPython",
-  contact: "https://t.me/backenddasturchi",
+  contact: "https://t.me/uzbpython212",
 };
 const term = $("#live-term");
 const termBody = $("#term-body");
