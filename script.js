@@ -11,6 +11,7 @@ const phrases = [
   "pip install muvaffaqiyat",
   "python manage.py runserver",
   "uvicorn main:app --reload",
+  "Zamonaviy saytlar yarataman 🌐",
   "Saytlarning ichki qismini qilaman 🌐",
   "Telegram botlar yarataman 🤖",
   "Kanalimga qo'shiling! 🚀",
