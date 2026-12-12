@@ -933,6 +933,43 @@
       margin-top: 6px;
     }
 
+    .backend-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .flow-node {
+      min-height: 58px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .flow-node:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -10px;
+      z-index: 2;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .flow-node b {
+      display: block;
+      color: var(--text);
+      font-size: 0.78rem;
+    }
+
     .bento-tag {
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -1480,6 +1517,8 @@
       .nav-links, .nav-cta { display: none; }
       .burger { display: flex; }
       .bento-stat { grid-column: span 12; }
+      .backend-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-node::after { display: none; }
       .hero-btns .btn { width: 100%; }
       .cta-actions .btn { width: 100%; }
       .section { padding: 70px 0; }
@@ -1648,14 +1687,14 @@
             <h3>Web &amp; Backend Dasturchi · Mentor 🐍</h3>
             <p>
               Men <strong>zamonaviy saytlar</strong>, <strong>Python backend tizimlar</strong> va <strong>Telegram botlar</strong>
-              ishlab chiqaman. Loyihalarni responsiv dizayn, xavfsiz API'lar, ma'lumotlar bazasi arxitekturasi va
-              stabil server infratuzilmasi bilan noldan tayyorlayman.
+              yarataman. Har bir loyiha <strong>tez, xavfsiz va kengayuvchan</strong> bo'lishi uchun toza arxitektura quraman.
             </p>
-            <p style="margin-top: 12px;">
-              O'z tajribamni <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener">Telegram kanalimda</a>
-              va <a href="https://www.instagram.com/whiskerai.lab/reels/" target="_blank" rel="noopener">Instagram sahifamda</a>
-              foydali darslar, AI loyihalar va amaliy kodlar orqali ulashib boraman.
-            </p>
+            <div class="backend-flow" aria-label="Backend ishlash oqimi">
+              <div class="flow-node"><span><b>Request</b>Client</span></div>
+              <div class="flow-node"><span><b>API</b>FastAPI</span></div>
+              <div class="flow-node"><span><b>Cache</b>Redis</span></div>
+              <div class="flow-node"><span><b>Data</b>PostgreSQL</span></div>
+            </div>
           </div>
           <div class="bento-tags">
             <span class="bento-tag">Clean Architecture</span>
@@ -1836,6 +1875,7 @@
           <button type="button" data-cmd="neofetch">neofetch</button>
           <button type="button" data-cmd="whoami">whoami</button>
           <button type="button" data-cmd="skills">skills</button>
+          <button type="button" data-cmd="backend">backend</button>
           <button type="button" data-cmd="projects">projects</button>
           <button type="button" data-cmd="telegram">telegram</button>
           <button type="button" data-cmd="joke">joke</button>
@@ -2198,6 +2238,7 @@ router = <span class="c-cls">Router</span>()
           • <b>neofetch</b> — Tizim va dasturchi haqida vizual ma'lumot<br/>
           • <b>whoami</b> — Men haqimda qisqacha<br/>
           • <b>skills</b> — Texnologiyalar to'plami<br/>
+          • <b>backend</b> — Backend ishchi oqimi<br/>
           • <b>projects</b> — Asosiy loyihalarim<br/>
           • <b>telegram</b> — Telegram kanalim<br/>
           • <b>joke</b> — Dasturchilar hazili 😄<br/>
@@ -2213,6 +2254,7 @@ router = <span class="c-cls">Router</span>()
    ╚═╝        ╚═╝      <span style="color:#00f5d4">Bots:</span> Aiogram 3.x</pre>`,
         whoami: () => `Men <b>@backenddasturchi</b> — Python Backend dasturchiman. Yuqori yuklamali API va Telegram botlar yarataman.`,
         skills: () => `<span class="t-accent">Stack:</span> Python 3.12, FastAPI, Django REST, Aiogram 3, PostgreSQL, Redis, Docker, Nginx, Git.`,
+        backend: () => `<b>Request</b> → JWT tekshiruvi → API endpoint → Redis cache → PostgreSQL → <span class="t-accent">JSON Response</span><br/><span class="t-muted">200 OK · tez, xavfsiz, kengayuvchan</span>`,
         projects: () => `1. 🛒 To'lovli E-Commerce Telegram Bot<br/>2. ⚡ High-Load FastAPI / Django Backend<br/>3. 🧠 AI Assistant & Kontent Generatsiya Boti`,
         telegram: () => `📢 Kanal: <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener">t.me/python_dasturlash_2026</a> · Shaxsiy: <a href="https://t.me/uzbpython212" target="_blank" rel="noopener">@backenddasturchi</a>`,
         joke: () => jokes[Math.floor(Math.random() * jokes.length)],
