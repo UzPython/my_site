@@ -1,300 +1,2411 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" data-theme="gold">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UzbPython212 — Backend Dasturchi</title>
-  <meta name="description" content="Python backend dasturchi. Telegram kanal: Python dasturlash 2026. Instagram: backenddasturchi." />
-  <meta name="theme-color" content="#0a0b10" />
+  <title>backenddasturchi — Python Backend & AI Dasturchi</title>
+  <meta name="description" content="Python backend dasturchi. Telegram kanal: Python dasturlash 2026. Instagram: whiskerai.lab." />
+  <meta name="theme-color" content="#030408" />
 
-  <!-- Open Graph (Telegram / Instagram'da link chiroyli chiqishi uchun) -->
-  <meta property="og:title" content="UzbPython212 — Backend Dasturchi" />
-  <meta property="og:description" content="Saytlarning ichki qismi (backend) va Telegram botlar. Python, Django, FastAPI. Kanalimga qo'shiling!" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="backenddasturchi — Python Backend Dasturchi" />
+  <meta property="og:description" content="Yuqori yuklamali backend tizimlar, REST API va aqlli Telegram botlar. Python, Django, FastAPI." />
   <meta property="og:type" content="website" />
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0b10'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffd43b' font-family='monospace' font-weight='bold'>&gt;_</text></svg>" />
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23030408'/><text x='50' y='67' font-size='50' text-anchor='middle' fill='%23ffd43b' font-family='monospace' font-weight='bold'>&gt;_</text></svg>" />
 
+  <!-- Google Fonts: Outfit + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DIZAYN TOKENS VA TEMA RANGLARI
+       ========================================================================== */
+    :root {
+      --bg: #030408;
+      --bg-elevated: #080a12;
+      --card-bg: rgba(13, 16, 28, 0.55);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-highlight: rgba(255, 255, 255, 0.14);
+
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      /* Asosiy urg'u ranglari (Theme orqali o'zgaradi) */
+      --accent: #ffd43b;
+      --accent-2: #00f5d4;
+      --accent-rgb: 255, 212, 59;
+      --accent-2-rgb: 0, 245, 212;
+      --accent-glow: rgba(255, 212, 59, 0.28);
+
+      --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="cyan"] {
+      --accent: #00f5d4;
+      --accent-2: #3b82f6;
+      --accent-rgb: 0, 245, 212;
+      --accent-2-rgb: 59, 130, 246;
+      --accent-glow: rgba(0, 245, 212, 0.28);
+    }
+
+    [data-theme="purple"] {
+      --accent: #a855f7;
+      --accent-2: #f43f5e;
+      --accent-rgb: 168, 85, 247;
+      --accent-2-rgb: 244, 63, 94;
+      --accent-glow: rgba(168, 85, 247, 0.32);
+    }
+
+    /* ==========================================================================
+       2. RESET VA ASOSIY SOZLAMALAR
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: rgba(var(--accent-rgb), 0.25);
+      color: var(--accent);
+    }
+
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ==========================================================================
+       3. PREMIUM YUKLANISH EKRANI (PRELOADER)
+       ========================================================================== */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), visibility 0.7s;
+    }
+
+    .preloader.done {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-logo {
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .preloader-logo span {
+      color: var(--accent);
+      text-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    .preloader-track {
+      width: min(280px, 75vw);
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .preloader-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 16px var(--accent);
+      transition: width 0.12s linear;
+    }
+
+    .preloader-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* ==========================================================================
+       4. FON EFFEKTLARI (AURORA + INTERAKTIV CANVAS + NOISE)
+       ========================================================================== */
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -4;
+      pointer-events: none;
+    }
+
+    #matrix-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9000;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    #matrix-canvas.active {
+      opacity: 0.85;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora-beam {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.22;
+      transition: background 0.8s ease;
+      animation: auroraDrift 20s infinite alternate ease-in-out;
+    }
+
+    .aurora-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      top: -220px;
+      left: -140px;
+    }
+
+    .aurora-2 {
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, var(--accent-2), transparent 70%);
+      top: 30%;
+      right: -180px;
+      animation-delay: -7s;
+    }
+
+    .aurora-3 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #6366f1, transparent 70%);
+      bottom: -200px;
+      left: 25%;
+      animation-delay: -13s;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(50px, -40px) scale(1.1); }
+      100% { transform: translate(-40px, 50px) scale(0.95); }
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 20%, black 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 20%, black 20%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+      z-index: 1100;
+    }
+
+    /* ==========================================================================
+       5. SUZUVCHI PILL NAVIGATSIYA (FLOATING GLASS NAVBAR)
+       ========================================================================== */
+    .nav-wrapper {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 10px 22px;
+      background: rgba(8, 10, 18, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      transition: all 0.4s var(--ease);
+    }
+
+    .nav.compact {
+      max-width: 960px;
+      background: rgba(5, 7, 13, 0.88);
+      border-color: rgba(255, 255, 255, 0.13);
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
+      color: var(--accent);
+      font-size: 0.85rem;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .logo:hover .logo-icon {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 99px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Tema almashtirgich (Theme Dots) */
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+    }
+
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .theme-dot:hover { transform: scale(1.2); }
+    .theme-dot.active { border-color: #fff; transform: scale(1.15); }
+    .theme-dot[data-set-theme="gold"] { background: #ffd43b; }
+    .theme-dot[data-set-theme="cyan"] { background: #00f5d4; }
+    .theme-dot[data-set-theme="purple"] { background: #a855f7; }
+
+    .nav-cta {
+      padding: 9px 18px;
+      background: var(--accent);
+      color: #030408;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-radius: 99px;
+      transition: all 0.3s var(--ease);
+      box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.35);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.6);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s var(--ease);
+    }
+
+    /* Mobil menyu paneli */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 990;
+      background: rgba(3, 4, 8, 0.94);
+      backdrop-filter: blur(24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s var(--ease);
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer a {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .mobile-drawer a:hover {
+      color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    /* ==========================================================================
+       6. ASOSIY KONTEYNER VA SPOTLIGHT KARTOCHKA TIZIMI
+       ========================================================================== */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Spotlight Card — Sichqoncha bilan yorishadigan effekt */
+    .spotlight-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      transition: border-color 0.35s ease, transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(var(--accent-rgb), 0.13),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       7. HERO BO'LIMI + INTERAKTIV MINI-IDE
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 48px;
+      padding: 130px 0 70px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 10px;
+      background: rgba(var(--accent-2-rgb), 0.08);
+      border: 1px solid rgba(var(--accent-2-rgb), 0.25);
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--accent-2);
+      margin-bottom: 24px;
+    }
+
+    .pulse-ring {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    .pulse-ring::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-2);
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      75%, 100% { transform: scale(2); opacity: 0; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent) 0%, #fff 50%, var(--accent-2) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 5s linear infinite;
+    }
+
+    @keyframes shineText {
+      to { background-position: 200% center; }
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.08);
+      border: 1px solid rgba(var(--accent-rgb), 0.2);
+      padding: 6px 14px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      background: var(--accent);
+      vertical-align: middle;
+      animation: blink 0.9s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-desc {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 530px;
+      margin-bottom: 34px;
+      font-weight: 400;
+      line-height: 1.72;
+    }
+
+    .hero-desc strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Premium Tugmalar */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: 1px solid transparent;
+      overflow: hidden;
+      transition: all 0.35s var(--ease);
+    }
+
+    .btn svg { width: 19px; height: 19px; fill: currentColor; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #030408;
+      box-shadow: 0 10px 30px rgba(var(--accent-rgb), 0.3);
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.6s ease;
+    }
+
+    .btn-primary:hover::after {
+      left: 140%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(var(--accent-rgb), 0.5);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(var(--accent-rgb), 0.4);
+      transform: translateY(-3px);
+    }
+
+    /* Interaktiv Mini-IDE oynasi */
+    .ide-window {
+      background: rgba(7, 9, 16, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-md);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+      backdrop-filter: blur(24px);
+      transition: transform 0.25s ease-out;
+    }
+
+    .ide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 10px;
+    }
+
+    .ide-dots {
+      display: flex;
+      gap: 7px;
+    }
+    .ide-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .ide-dots span:nth-child(1) { background: #ff5f56; }
+    .ide-dots span:nth-child(2) { background: #ffbd2e; }
+    .ide-dots span:nth-child(3) { background: #27c93f; }
+
+    .ide-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .ide-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .ide-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .ide-tab.active {
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.12);
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
+    }
+
+    .ide-run-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(39, 201, 63, 0.16);
+      border: 1px solid rgba(39, 201, 63, 0.4);
+      color: #4ade80;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .ide-run-btn:hover {
+      background: #22c55e;
+      color: #030408;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.5);
+    }
+
+    .ide-body {
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.68;
+      overflow-x: auto;
+      min-height: 270px;
+      color: #e2e8f0;
+    }
+
+    .ide-console {
+      background: rgba(0, 0, 0, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 12px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #4ade80;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ide-console-out {
+      color: var(--accent-2);
+    }
+
+    /* Syntax ranglar */
+    .c-key { color: #f472b6; font-weight: 600; }
+    .c-cls { color: #38bdf8; font-weight: 600; }
+    .c-fn { color: #4ade80; }
+    .c-dec { color: #fbbf24; }
+    .c-self { color: #c084fc; font-style: italic; }
+    .c-str { color: #fde047; }
+    .c-num { color: #fb923c; }
+    .c-cmt { color: #64748b; font-style: italic; }
+
+    /* ==========================================================================
+       8. TEXNOLOGIYALAR LENTASI (MARQUEE)
+       ========================================================================== */
+    .marquee-wrap {
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      padding: 20px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.015);
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 36px;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .tech-pill i {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       9. BO'LIM SARLAVHALARI VA BENTO GRID (MEN HAQIMDA)
+       ========================================================================== */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 42px;
+    }
+
+    /* BENTO GRID */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-bio {
+      grid-column: span 7;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .bento-bio h3 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bento-bio p {
+      color: var(--text-secondary);
+      font-size: 1.04rem;
+      line-height: 1.75;
+    }
+
+    .bento-bio a {
+      color: var(--accent);
+      border-bottom: 1px dashed rgba(var(--accent-rgb), 0.5);
+    }
+
+    .bento-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .bento-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-secondary);
+    }
+
+    /* Jonli Server Telemetriya Vidjeti */
+    .bento-telemetry {
+      grid-column: span 5;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .telemetry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.1);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .live-badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: blink 1.2s infinite;
+    }
+
+    .telemetry-clock {
+      font-family: var(--font-mono);
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: var(--text);
+    }
+
+    .telemetry-loc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .sparkline {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 54px;
+      padding-top: 8px;
+    }
+
+    .spark-bar {
+      flex: 1;
+      background: linear-gradient(to top, rgba(var(--accent-rgb), 0.15), var(--accent));
+      border-radius: 4px 4px 0 0;
+      transition: height 0.5s ease;
+    }
+
+    .telemetry-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 12px;
+    }
+
+    .telemetry-meta b { color: var(--accent-2); }
+
+    /* Statistika Bento qatori */
+    .bento-stat {
+      grid-column: span 4;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bento-stat-num {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .bento-stat-label {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .bento-stat-icon {
+      font-size: 2rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(var(--accent-rgb), 0.08);
+      border: 1px solid rgba(var(--accent-rgb), 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       10. LOYIHALAR (PROJECTS SHOWCASE)
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .project-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(var(--accent-rgb), 0.1);
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .project-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(var(--accent-2-rgb), 0.1);
+      color: var(--accent-2);
+      border: 1px solid rgba(var(--accent-2-rgb), 0.2);
+    }
+
+    .project-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .project-stack span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* ==========================================================================
+       11. KO'NIKMALAR (SKILLS)
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .skill-emoji {
+      font-size: 2rem;
+    }
+
+    .skill-pct {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .skill-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .skill-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .skill-bar {
+      height: 5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 99px;
+      transition: width 1.2s var(--ease);
+    }
+
+    /* ==========================================================================
+       12. KUCHAYTIRILGAN JONLI TERMINAL
+       ========================================================================== */
+    .terminal-box {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(6, 8, 15, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .term-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .term-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .term-body {
+      padding: 22px;
+      min-height: 290px;
+      max-height: 410px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      cursor: text;
+    }
+
+    .term-line {
+      margin-bottom: 8px;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .term-line a {
+      color: var(--accent-2);
+      text-decoration: underline;
+    }
+
+    .t-user { color: #4ade80; font-weight: 700; }
+    .t-host { color: #38bdf8; font-weight: 700; }
+    .t-muted { color: var(--text-muted); }
+    .t-accent { color: var(--accent); }
+    .t-err { color: #f87171; }
+
+    .term-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .term-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      caret-color: var(--accent);
+    }
+
+    .term-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .term-chips button {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .term-chips button:hover {
+      background: rgba(var(--accent-rgb), 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       13. IJTIMOIY TARMOQLAR VA CTA
+       ========================================================================== */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .social-card {
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .social-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.3s var(--ease);
+    }
+
+    .social-icon svg { width: 24px; height: 24px; fill: currentColor; }
+
+    .social-info { flex: 1; min-width: 0; }
+    .social-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .social-handle {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 2px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .social-desc { font-size: 0.85rem; color: var(--text-secondary); }
+    .social-arrow { font-size: 1.3rem; color: var(--text-muted); transition: transform 0.3s; }
+
+    .social-card:hover { transform: translateY(-4px); }
+    .social-card:hover .social-arrow { transform: translateX(5px); color: var(--accent); }
+    .social-card.tg:hover .social-icon { background: rgba(38, 165, 228, 0.2); color: #26a5e4; }
+    .social-card.ig:hover .social-icon { background: rgba(225, 48, 108, 0.2); color: #e1306c; }
+    .social-card.gh:hover .social-icon { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .social-card.me:hover .social-icon { background: rgba(var(--accent-rgb), 0.2); color: var(--accent); }
+
+    /* CTA Banner */
+    .cta-banner {
+      margin: 30px 0 90px;
+      padding: 70px 32px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at top center, rgba(var(--accent-rgb), 0.16), transparent 60%),
+        rgba(10, 13, 24, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner p {
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 32px;
+      font-size: 1.08rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer code {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.08);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Toast & Back to Top */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(10, 13, 24, 0.95);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 24px;
+      border-radius: 99px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      z-index: 9500;
+      opacity: 0;
+      transition: all 0.4s var(--ease);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .to-top {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(13, 16, 28, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--accent);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: all 0.3s var(--ease);
+      z-index: 800;
+      backdrop-filter: blur(12px);
+    }
+
+    .to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .to-top:hover { background: var(--accent); color: #030408; transform: translateY(-3px); }
+
+    /* ==========================================================================
+       14. REVEAL ANIMATSIYALARI VA MOBIL MOSLASHUV
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 120px;
+        gap: 40px;
+      }
+      .bento-bio, .bento-telemetry { grid-column: span 12; }
+      .bento-stat { grid-column: span 4; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .burger { display: flex; }
+      .bento-stat { grid-column: span 12; }
+      .hero-btns .btn { width: 100%; }
+      .cta-actions .btn { width: 100%; }
+      .section { padding: 70px 0; }
+    }
+  </style>
 </head>
 <body>
   <!-- Yuklanish ekrani -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-box">
-      <p class="loader-line" id="loader-text"></p>
-      <div class="loader-bar"><span id="loader-fill"></span></div>
-      <p class="loader-pct"><span id="loader-pct">0</span>%</p>
-    </div>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-logo"><span>&gt;_</span> backenddasturchi</div>
+    <div class="preloader-track"><div class="preloader-fill" id="preloader-fill"></div></div>
+    <div class="preloader-status" id="preloader-status">INITIALIZING PYTHON RUNTIME...</div>
   </div>
 
-  <!-- Scroll indikatori -->
-  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
 
   <!-- Fon effektlari -->
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="blob blob-1" aria-hidden="true"></div>
-  <div class="blob blob-2" aria-hidden="true"></div>
-  <div class="blob blob-3" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-beam aurora-1"></div>
+    <div class="aurora-beam aurora-2"></div>
+    <div class="aurora-beam aurora-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
 
-  <!-- Toast xabar -->
+  <!-- Toast va Tepaga qaytish -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- Tepaga qaytish -->
   <button class="to-top" id="to-top" aria-label="Tepaga qaytish">↑</button>
 
-  <!-- Navigatsiya -->
-  <header class="nav">
-    <a href="#" class="logo"><span class="logo-bracket">&gt;_</span> UzbPython212</a>
-    <button class="burger" aria-label="Menyu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="nav-links">
-      <a href="#about">Men haqimda</a>
-      <a href="#skills">Ko'nikmalar</a>
-      <a href="#terminal">Terminal</a>
-      <a href="#links">Ijtimoiy tarmoqlar</a>
-      <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener" class="nav-cta">Kanalga qo'shilish</a>
-    </nav>
-  </header>
+  <!-- Suzuvchi Navigatsiya -->
+  <div class="nav-wrapper">
+    <header class="nav" id="navbar">
+      <a href="#" class="logo">
+        <span class="logo-icon">&gt;_</span>
+        backenddasturchi
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about">Men haqimda</a>
+        <a href="#projects">Loyihalar</a>
+        <a href="#skills">Ko'nikmalar</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#links">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-switcher" title="Rang rejimini tanlang">
+          <button class="theme-dot active" data-set-theme="gold" aria-label="Python Gold"></button>
+          <button class="theme-dot" data-set-theme="cyan" aria-label="Cyber Cyan"></button>
+          <button class="theme-dot" data-set-theme="purple" aria-label="Neon Purple"></button>
+        </div>
+        <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener" class="nav-cta">Kanalga qo'shilish</a>
+        <button class="burger" id="burger" aria-label="Menyu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Mobil menyu -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="#about">Men haqimda</a>
+    <a href="#projects">Loyihalar</a>
+    <a href="#skills">Ko'nikmalar</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#links">Aloqa</a>
+    <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener" class="btn btn-primary">Telegram Kanal ↗</a>
+  </div>
 
   <main>
-    <!-- HERO -->
+    <!-- ==================== 1. HERO BO'LIMI ==================== -->
     <section class="hero">
-      <div class="hero-text">
-        <p class="badge"><span class="dot"></span> Yangi loyihalarga ochiqman</p>
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="pulse-ring"></span>
+          Yangi loyihalar va hamkorlikka ochiqman
+        </div>
+
         <h1>
           Salom, men<br />
-          <span class="gradient-text word-swap" id="word-swap">Backend</span> dasturchiman
+          <span class="gradient-text">backenddasturchi</span>
         </h1>
-        <p class="typing-line">
-          <span class="prompt">$</span> <span id="typed"></span><span class="caret">|</span>
+
+        <div class="role-badge">
+          <span>$</span>
+          <span id="typed-role"></span><span class="caret"></span>
+        </div>
+
+        <p class="hero-desc">
+          <strong>Yuqori tezlikdagi Backend tizimlar</strong>, murakkab <strong>API arxitekturalar</strong> va
+          aqlli <strong>Telegram botlar</strong> yarataman. Telegram kanalimda esa minglab yoshlarga Python va
+          zamonaviy dasturlashni sodda tilda o'rgataman.
         </p>
-        <p class="hero-sub">
-          <strong>Saytlarning ichki qismini (backend)</strong> va <strong>Telegram botlar</strong> yarataman:
-          server, ma'lumotlar bazasi, API va admin panel. Telegram kanalimda esa dasturlashni noldan o'rgataman.
-        </p>
-        <div class="hero-buttons">
-          <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener" class="btn btn-primary magnetic">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+
+        <div class="hero-btns">
+          <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
             Telegram kanal
           </a>
-          <a href="https://www.instagram.com/backenddasturchi/" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
-            Instagram
-          </a>
-          <a href="https://github.com/UzPython" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/></svg>
+          <a href="https://github.com/UzPython" target="_blank" rel="noopener" class="btn btn-glass">
+            <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/></svg>
             GitHub
+          </a>
+          <a href="https://www.instagram.com/whiskerai.lab/reels/" target="_blank" rel="noopener" class="btn btn-glass">
+            <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
+            Instagram
           </a>
         </div>
       </div>
 
-      <!-- Terminal oynasi -->
-      <div class="terminal tilt hero-terminal">
-        <div class="terminal-bar">
-          <span class="tb-dot red"></span><span class="tb-dot yellow"></span><span class="tb-dot green"></span>
-          <span class="terminal-title">men.py</span>
+      <!-- Interaktiv Mini-IDE -->
+      <div class="ide-window" id="hero-ide">
+        <div class="ide-header">
+          <div class="ide-dots"><span></span><span></span><span></span></div>
+          <div class="ide-tabs">
+            <button class="ide-tab active" data-file="men">men.py</button>
+            <button class="ide-tab" data-file="api">fastapi.py</button>
+            <button class="ide-tab" data-file="bot">bot.py</button>
+          </div>
+          <button class="ide-run-btn" id="ide-run">▶ Run</button>
         </div>
-<pre class="code"><code><span class="c-key">class</span> <span class="c-cls">Dasturchi</span>:
-    <span class="c-key">def</span> <span class="c-fn">__init__</span>(<span class="c-self">self</span>):
-        <span class="c-self">self</span>.username = <span class="c-str">"@UzbPython212"</span>
-        <span class="c-self">self</span>.rol = <span class="c-str">"Backend Developer"</span>
-        <span class="c-self">self</span>.til = [<span class="c-str">"Python"</span>, <span class="c-str">"SQL"</span>]
-        <span class="c-self">self</span>.stack = [
-            <span class="c-str">"Django"</span>, <span class="c-str">"FastAPI"</span>,
-            <span class="c-str">"Aiogram"</span>, <span class="c-str">"PostgreSQL"</span>,
-        ]
-
-    <span class="c-key">def</span> <span class="c-fn">kanal</span>(<span class="c-self">self</span>):
-        <span class="c-key">return</span> <span class="c-str">"t.me/python_dasturlash_2026"</span>
-
-    <span class="c-key">def</span> <span class="c-fn">github</span>(<span class="c-self">self</span>):
-        <span class="c-key">return</span> <span class="c-str">"github.com/UzPython"</span>
-
-<span class="c-cmt"># 🚀 kod yozishni boshlaymiz!</span>
-men = <span class="c-cls">Dasturchi</span>()</code></pre>
+        <pre class="ide-body"><code id="ide-code"></code></pre>
+        <div class="ide-console">
+          <span class="ide-console-out" id="ide-output">› Kodni sinash uchun "▶ Run" tugmasini bosing...</span>
+          <span style="color: var(--text-muted); font-size: 0.72rem;">Python 3.12</span>
+        </div>
       </div>
     </section>
 
-    <!-- Statistika lentasi -->
-    <div class="marquee" aria-hidden="true">
+    <!-- Texnologiyalar lentasi -->
+    <div class="marquee-wrap" aria-hidden="true">
       <div class="marquee-track">
-        <span>Python</span><span>✦</span><span>Django</span><span>✦</span><span>FastAPI</span><span>✦</span>
-        <span>Telegram Bot</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Docker</span><span>✦</span>
-        <span>REST API</span><span>✦</span><span>Redis</span><span>✦</span><span>Git</span><span>✦</span>
-        <span>Python</span><span>✦</span><span>Django</span><span>✦</span><span>FastAPI</span><span>✦</span>
-        <span>Telegram Bot</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Docker</span><span>✦</span>
-        <span>REST API</span><span>✦</span><span>Redis</span><span>✦</span><span>Git</span><span>✦</span>
+        <span class="tech-pill"><i>✦</i> Python 3.12</span>
+        <span class="tech-pill"><i>✦</i> FastAPI</span>
+        <span class="tech-pill"><i>✦</i> Django REST</span>
+        <span class="tech-pill"><i>✦</i> Aiogram 3</span>
+        <span class="tech-pill"><i>✦</i> PostgreSQL</span>
+        <span class="tech-pill"><i>✦</i> Redis</span>
+        <span class="tech-pill"><i>✦</i> Docker & CI/CD</span>
+        <span class="tech-pill"><i>✦</i> Linux & Nginx</span>
+        <span class="tech-pill"><i>✦</i> Celery</span>
+        <span class="tech-pill"><i>✦</i> Python 3.12</span>
+        <span class="tech-pill"><i>✦</i> FastAPI</span>
+        <span class="tech-pill"><i>✦</i> Django REST</span>
+        <span class="tech-pill"><i>✦</i> Aiogram 3</span>
+        <span class="tech-pill"><i>✦</i> PostgreSQL</span>
+        <span class="tech-pill"><i>✦</i> Redis</span>
+        <span class="tech-pill"><i>✦</i> Docker & CI/CD</span>
+        <span class="tech-pill"><i>✦</i> Linux & Nginx</span>
+        <span class="tech-pill"><i>✦</i> Celery</span>
       </div>
     </div>
 
-    <!-- MEN HAQIMDA -->
+    <!-- ==================== 2. MEN HAQIMDA (BENTO GRID) ==================== -->
     <section id="about" class="section">
-      <h2 class="section-title reveal"><span class="num">01.</span> <span data-scramble>Men haqimda</span></h2>
-      <div class="about-grid">
-        <div class="about-card reveal">
-          <p>
-            Men <strong>Python backend dasturchiman</strong>. Ya'ni <strong>saytlarning ichki qismini</strong> qilaman:
-            foydalanuvchi ko'rmaydigan, lekin hamma narsani boshqaradigan server, API'lar va ma'lumotlar bazasi.
-            Bundan tashqari <strong>Telegram botlar</strong> ham yarataman.
-          </p>
-          <p>
-            Bilganlarimni boshqalar bilan bo'lishishni yaxshi ko'raman, shuning uchun
-            <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener">Telegram kanalimda</a>
-            va <a href="https://www.instagram.com/backenddasturchi/" target="_blank" rel="noopener">Instagram'da</a>
-            Python darslari, maslahatlar va loyihalar ulashaman.
-          </p>
+      <div class="section-eyebrow reveal">01 / Profil</div>
+      <h2 class="section-title reveal">Kod ortidagi <span class="gradient-text">arxitektura</span></h2>
+      <p class="section-desc reveal">Foydalanuvchi ko'rmaydigan, lekin butun biznesni harakatga keltiradigan mustahkam backend tizimlar quraman.</p>
+
+      <div class="bento-grid">
+        <!-- Bio karta -->
+        <div class="spotlight-card bento-bio reveal">
+          <div>
+            <h3>Backend Dasturchi &amp; Mentor 🐍</h3>
+            <p>
+              Men <strong>Python backend dasturchiman</strong>. Saytlarning ichki qismi — server mantig'i, xavfsiz API'lar,
+              ma'lumotlar bazasi arxitekturasi va to'lov tizimlarini noldan ishlab chiqaman. Shuningdek, biznes jarayonlarini
+              avtomatlashtiruvchi <strong>Telegram botlar</strong> yarataman.
+            </p>
+            <p style="margin-top: 12px;">
+              O'z tajribamni <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener">Telegram kanalimda</a>
+              va <a href="https://www.instagram.com/whiskerai.lab/reels/" target="_blank" rel="noopener">Instagram sahifamda</a>
+              foydali darslar, AI loyihalar va amaliy kodlar orqali ulashib boraman.
+            </p>
+          </div>
+          <div class="bento-tags">
+            <span class="bento-tag">Clean Architecture</span>
+            <span class="bento-tag">Async Python</span>
+            <span class="bento-tag">Microservices</span>
+            <span class="bento-tag">Telegram Bots</span>
+            <span class="bento-tag">AI Integrations</span>
+          </div>
         </div>
-        <div class="stats reveal">
-          <div class="stat"><span class="stat-num" data-count="50">0</span><span class="stat-plus">+</span><p>Loyihalar</p></div>
-          <div class="stat"><span class="stat-num" data-count="20">0</span><span class="stat-plus">+</span><p>Telegram botlar</p></div>
-          <div class="stat"><span class="stat-num" data-count="100">0</span><span class="stat-plus">%</span><p>Python ishqibozi</p></div>
+
+        <!-- Jonli Server Telemetriya Vidjeti -->
+        <div class="spotlight-card bento-telemetry reveal">
+          <div class="telemetry-head">
+            <span>SYSTEM TELEMETRY</span>
+            <span class="live-badge"><span></span> ONLINE</span>
+          </div>
+          <div>
+            <div class="telemetry-clock" id="uz-clock">00:00:00</div>
+            <div class="telemetry-loc">📍 O'zbekiston (UTC+5) · Server barqaror</div>
+          </div>
+          <div class="sparkline" id="sparkline"></div>
+          <div class="telemetry-meta">
+            <span>API Latency: <b id="ping-val">14ms</b></span>
+            <span>Uptime: <b>99.98%</b></span>
+          </div>
+        </div>
+
+        <!-- Statistika kartalari -->
+        <div class="spotlight-card bento-stat reveal">
+          <div>
+            <div class="bento-stat-num"><span class="counter" data-target="50">0</span>+</div>
+            <div class="bento-stat-label">Muvaffaqiyatli loyihalar</div>
+          </div>
+          <div class="bento-stat-icon">🚀</div>
+        </div>
+
+        <div class="spotlight-card bento-stat reveal">
+          <div>
+            <div class="bento-stat-num"><span class="counter" data-target="25">0</span>+</div>
+            <div class="bento-stat-label">Ishlab chiqilgan botlar</div>
+          </div>
+          <div class="bento-stat-icon">🤖</div>
+        </div>
+
+        <div class="spotlight-card bento-stat reveal">
+          <div>
+            <div class="bento-stat-num"><span class="counter" data-target="100">0</span>%</div>
+            <div class="bento-stat-label">Toza kod va sifat</div>
+          </div>
+          <div class="bento-stat-icon">⚡</div>
         </div>
       </div>
     </section>
 
-    <!-- KO'NIKMALAR -->
+    <!-- ==================== 3. LOYIHALARIM (PROJECTS) ==================== -->
+    <section id="projects" class="section">
+      <div class="section-eyebrow reveal">02 / Portfel</div>
+      <h2 class="section-title reveal">Saralangan <span class="gradient-text">loyihalar</span></h2>
+      <p class="section-desc reveal">Amalda ishlab turgan backend servislar, botlar va avtomatlashtirish tizimlari.</p>
+
+      <div class="projects-grid">
+        <article class="spotlight-card project-card reveal">
+          <div>
+            <div class="project-top">
+              <div class="project-icon">🛒</div>
+              <span class="project-badge">E-Commerce Bot</span>
+            </div>
+            <h3 style="margin-top: 18px;">To'lovli Telegram Do'kon</h3>
+            <p>Click/Payme integratsiyasi, real vaqtda savatcha, buyurtmalarni kuzatish va qulay Web Admin panelga ega to'liq savdo boti.</p>
+          </div>
+          <div class="project-stack">
+            <span>Aiogram 3</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span>
+          </div>
+        </article>
+
+        <article class="spotlight-card project-card reveal">
+          <div>
+            <div class="project-top">
+              <div class="project-icon">⚡</div>
+              <span class="project-badge">High-Load API</span>
+            </div>
+            <h3 style="margin-top: 18px;">Tezkor REST API Platforma</h3>
+            <p>JWT autentifikatsiya, rollar tizimi, Redis keshlash va Celery orqali fon vazifalarini bajaruvchi zamonaviy backend yechim.</p>
+          </div>
+          <div class="project-stack">
+            <span>Django REST</span><span>Docker</span><span>Celery</span><span>Nginx</span>
+          </div>
+        </article>
+
+        <article class="spotlight-card project-card reveal">
+          <div>
+            <div class="project-top">
+              <div class="project-icon">🧠</div>
+              <span class="project-badge">AI Assistant</span>
+            </div>
+            <h3 style="margin-top: 18px;">AI Yordamchi &amp; Kontent Bot</h3>
+            <p>Sun'iy intellekt API'lari bilan ulangan, foydalanuvchi savollariga soniyalar ichida javob beruvchi va kontent generatsiya qiluvchi bot.</p>
+          </div>
+          <div class="project-stack">
+            <span>Python</span><span>OpenAI / Gemini</span><span>Asyncio</span><span>SQLite</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4. KO'NIKMALAR (SKILLS) ==================== -->
     <section id="skills" class="section">
-      <h2 class="section-title reveal"><span class="num">02.</span> <span data-scramble>Ko'nikmalar</span></h2>
+      <div class="section-eyebrow reveal">03 / Texnologiyalar</div>
+      <h2 class="section-title reveal">Mening <span class="gradient-text">qurollarim</span></h2>
+      <p class="section-desc reveal">Har bir loyiha uchun eng tezkor, xavfsiz va kengayuvchan texnologiyalarni tanlayman.</p>
+
       <div class="skills-grid">
-        <div class="skill-card reveal tilt">
-          <div class="skill-icon">🐍</div>
-          <h3>Python</h3>
-          <p>Toza, o'qiladigan va tez ishlaydigan kod. OOP, async, typing.</p>
+        <div class="spotlight-card skill-card reveal">
+          <div class="skill-head"><span class="skill-emoji">🐍</span><span class="skill-pct">96%</span></div>
+          <h3>Python Core</h3>
+          <p>OOP, Asyncio, typing, dekoratorlar, toza va tezkor algoritmik yechimlar.</p>
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="96%"></div></div>
         </div>
-        <div class="skill-card reveal tilt">
-          <div class="skill-icon">⚡</div>
+
+        <div class="spotlight-card skill-card reveal">
+          <div class="skill-head"><span class="skill-emoji">⚡</span><span class="skill-pct">92%</span></div>
           <h3>Django &amp; FastAPI</h3>
-          <p>REST API, admin panel, autentifikatsiya, tezkor backend servislar.</p>
+          <p>RESTful API, Swagger hujjatlashtirish, JWT xavfsizlik, ORM optimizatsiya.</p>
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="92%"></div></div>
         </div>
-        <div class="skill-card reveal tilt">
-          <div class="skill-icon">🤖</div>
-          <h3>Telegram botlar</h3>
-          <p>Aiogram yordamida to'lov, menyu va admin panelli botlar.</p>
+
+        <div class="spotlight-card skill-card reveal">
+          <div class="skill-head"><span class="skill-emoji">🤖</span><span class="skill-pct">95%</span></div>
+          <h3>Telegram Botlar</h3>
+          <p>Aiogram 3.x, FSM holatlar, Webhook, inline menyular va to'lov tizimlari.</p>
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="95%"></div></div>
         </div>
-        <div class="skill-card reveal tilt">
-          <div class="skill-icon">🗄️</div>
-          <h3>Ma'lumotlar bazasi</h3>
-          <p>PostgreSQL, SQLite, Redis — to'g'ri arxitektura va optimizatsiya.</p>
+
+        <div class="spotlight-card skill-card reveal">
+          <div class="skill-head"><span class="skill-emoji">🗄️</span><span class="skill-pct">88%</span></div>
+          <h3>Ma'lumotlar Bazasi</h3>
+          <p>PostgreSQL, Redis, SQLAlchemy — murakkab so'rovlar va indeksatsiya.</p>
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="88%"></div></div>
         </div>
-        <div class="skill-card reveal tilt">
-          <div class="skill-icon">🐳</div>
-          <h3>Docker &amp; Deploy</h3>
-          <p>Loyihalarni serverga chiqarish, Linux, Nginx, CI/CD.</p>
+
+        <div class="spotlight-card skill-card reveal">
+          <div class="skill-head"><span class="skill-emoji">🐳</span><span class="skill-pct">85%</span></div>
+          <h3>Docker &amp; DevOps</h3>
+          <p>Docker Compose, Linux VPS, Nginx, SSL sertifikatlar va avtomatik deploy.</p>
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
         </div>
-        <div class="skill-card reveal tilt">
-          <div class="skill-icon">📚</div>
-          <h3>O'rgatish</h3>
-          <p>Murakkab mavzularni oddiy tilda tushuntiraman — kanalimda.</p>
+
+        <div class="spotlight-card skill-card reveal">
+          <div class="skill-head"><span class="skill-emoji">📚</span><span class="skill-pct">100%</span></div>
+          <h3>Ta'lim &amp; Mentorlik</h3>
+          <p>Murakkab backend mavzularini noldan oddiy, tushunarli tilda o'rgatish.</p>
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="100%"></div></div>
         </div>
       </div>
     </section>
 
-    <!-- JONLI TERMINAL -->
+    <!-- ==================== 5. JONLI TERMINAL ==================== -->
     <section id="terminal" class="section">
-      <h2 class="section-title reveal"><span class="num">03.</span> <span data-scramble>Jonli terminal</span></h2>
-      <p class="section-sub reveal">Buyruq yozib ko'ring 👇 &nbsp;<code>help</code> deb yozsangiz, hamma buyruqlar chiqadi.</p>
-      <div class="terminal live-term reveal" id="live-term">
-        <div class="terminal-bar">
-          <span class="tb-dot red"></span><span class="tb-dot yellow"></span><span class="tb-dot green"></span>
-          <span class="terminal-title">uzbpython212@server: ~</span>
+      <div class="section-eyebrow reveal">04 / Interaktiv</div>
+      <h2 class="section-title reveal">Jonli <span class="gradient-text">terminal</span></h2>
+      <p class="section-desc reveal">Haqiqiy server muhitini sinab ko'ring. <code>help</code>, <code>neofetch</code> yoki yashirin <code>matrix</code> buyrug'ini yozing!</p>
+
+      <div class="terminal-box reveal">
+        <div class="term-header">
+          <div class="ide-dots"><span></span><span></span><span></span></div>
+          <div class="term-title">uzbpython212@cloud-server: ~ (zsh)</div>
+          <div style="width: 44px;"></div>
         </div>
         <div class="term-body" id="term-body">
           <div id="term-output"></div>
-          <form class="term-input-line" id="term-form" autocomplete="off">
+          <form class="term-form" id="term-form" autocomplete="off">
             <label for="term-input"><span class="t-user">uzbpython212</span><span class="t-muted">@</span><span class="t-host">server</span><span class="t-muted">:~$</span></label>
-            <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal buyrug'i" />
+            <input id="term-input" type="text" spellcheck="false" autocapitalize="off" placeholder="buyruq yozing..." />
           </form>
         </div>
         <div class="term-chips">
           <button type="button" data-cmd="help">help</button>
+          <button type="button" data-cmd="neofetch">neofetch</button>
           <button type="button" data-cmd="whoami">whoami</button>
           <button type="button" data-cmd="skills">skills</button>
+          <button type="button" data-cmd="projects">projects</button>
           <button type="button" data-cmd="telegram">telegram</button>
-          <button type="button" data-cmd="instagram">instagram</button>
-          <button type="button" data-cmd="github">github</button>
-          <button type="button" data-cmd="contact">contact</button>
           <button type="button" data-cmd="joke">joke</button>
+          <button type="button" data-cmd="matrix">matrix ⚡</button>
+          <button type="button" data-cmd="clear">clear</button>
         </div>
       </div>
     </section>
 
-    <!-- IJTIMOIY TARMOQLAR -->
+    <!-- ==================== 6. IJTIMOIY TARMOQLAR ==================== -->
     <section id="links" class="section">
-      <h2 class="section-title reveal"><span class="num">04.</span> <span data-scramble>Meni kuzatib boring</span></h2>
-      <div class="links-grid">
-        <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener" class="link-card tg reveal">
-          <div class="link-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      <div class="section-eyebrow reveal">05 / Aloqa</div>
+      <h2 class="section-title reveal">Meni <span class="gradient-text">kuzatib boring</span></h2>
+      <p class="section-desc reveal">Har kuni foydali Python kodlari, AI yangiliklari va loyihalarim bilan tanishib boring.</p>
+
+      <div class="social-grid">
+        <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener" class="spotlight-card social-card tg reveal">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
           </div>
-          <div class="link-body">
-            <span class="link-label">Telegram kanal</span>
-            <span class="link-handle">@python_dasturlash_2026</span>
-            <span class="link-desc">Python darslari, kodlar va yangiliklar</span>
+          <div class="social-info">
+            <div class="social-label">Telegram Kanal</div>
+            <div class="social-handle">@python_dasturlash_2026</div>
+            <div class="social-desc">Darslar, kodlar va foydali postlar</div>
           </div>
-          <span class="link-arrow">→</span>
+          <span class="social-arrow">→</span>
         </a>
 
-        <a href="https://www.instagram.com/backenddasturchi/" target="_blank" rel="noopener" class="link-card ig reveal">
-          <div class="link-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
+        <a href="https://www.instagram.com/whiskerai.lab/reels/" target="_blank" rel="noopener" class="spotlight-card social-card ig reveal">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
           </div>
-          <div class="link-body">
-            <span class="link-label">Instagram</span>
-            <span class="link-handle">@backenddasturchi</span>
-            <span class="link-desc">Reels, maslahatlar va backend sirlari</span>
+          <div class="social-info">
+            <div class="social-label">Instagram</div>
+            <div class="social-handle">@whiskerai.lab</div>
+            <div class="social-desc">AI loyihalar va kreativ Reels</div>
           </div>
-          <span class="link-arrow">→</span>
+          <span class="social-arrow">→</span>
         </a>
 
-        <a href="https://github.com/UzPython" target="_blank" rel="noopener" class="link-card gh reveal">
-          <div class="link-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/></svg>
+        <a href="https://github.com/UzPython" target="_blank" rel="noopener" class="spotlight-card social-card gh reveal">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3"/></svg>
           </div>
-          <div class="link-body">
-            <span class="link-label">GitHub</span>
-            <span class="link-handle">@UzPython</span>
-            <span class="link-desc">Loyihalarim, botlar va ochiq kodlar</span>
+          <div class="social-info">
+            <div class="social-label">GitHub</div>
+            <div class="social-handle">@UzPython</div>
+            <div class="social-desc">Ochiq kodli loyihalar va botlar</div>
           </div>
-          <span class="link-arrow">→</span>
+          <span class="social-arrow">→</span>
         </a>
 
-        <a href="https://t.me/UzbPython212" target="_blank" rel="noopener" class="link-card me reveal">
-          <div class="link-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2zm4-6H7V6h10v2z"/></svg>
+        <a href="https://t.me/backenddasturchi" target="_blank" rel="noopener" class="spotlight-card social-card me reveal">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2zm4-6H7V6h10v2z"/></svg>
           </div>
-          <div class="link-body">
-            <span class="link-label">Menga yozing</span>
-            <span class="link-handle">@UzbPython212</span>
-            <span class="link-desc">Buyurtma, savol yoki hamkorlik uchun</span>
+          <div class="social-info">
+            <div class="social-label">Shaxsiy Telegram</div>
+            <div class="social-handle">@backenddasturchi</div>
+            <div class="social-desc">Buyurtma va hamkorlik uchun</div>
           </div>
-          <span class="link-arrow">→</span>
+          <span class="social-arrow">→</span>
         </a>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta reveal" id="cta">
-      <h2>Birgalikda <span class="gradient-text">kod yozamizmi?</span></h2>
-      <p>Python o'rganmoqchimisiz yoki loyihangiz uchun backend kerakmi — yozing!</p>
-      <div class="cta-buttons">
-        <a href="https://t.me/UzbPython212" target="_blank" rel="noopener" class="btn btn-primary btn-big magnetic">@UzbPython212 ga yozish</a>
-        <button type="button" class="btn btn-ghost btn-big magnetic" id="copy-btn" data-copy="@UzbPython212">📋 Username nusxalash</button>
+    <!-- ==================== 7. CTA BANNER ==================== -->
+    <section class="cta-banner reveal">
+      <h2>Keling, kuchli loyiha <span class="gradient-text">yaratamiz!</span></h2>
+      <p>Sizga ishonchli backend, Telegram bot kerakmi yoki Python o'rganmoqchimisiz? Hoziroq bog'laning.</p>
+      <div class="cta-actions">
+        <a href="https://t.me/backenddasturchi" target="_blank" rel="noopener" class="btn btn-primary">
+          💬 @backenddasturchi ga yozish
+        </a>
+        <button type="button" class="btn btn-glass" id="copy-btn" data-copy="@backenddasturchi">
+          📋 Username nusxalash
+        </button>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> UzbPython212 · <span class="mono">print("Rahmat! 💛")</span></p>
+    <p>© <span id="year"></span> <strong>backenddasturchi</strong> · <code>print("Rahmat! 💛")</code></p>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ======================================================================
+         1. PRELOADER ANIMATSIYASI
+         ====================================================================== */
+      const preloader = document.getElementById('preloader');
+      const preFill = document.getElementById('preloader-fill');
+      const preStatus = document.getElementById('preloader-status');
+      const stages = [
+        'INITIALIZING PYTHON 3.12...',
+        'MOUNTING FASTAPI & AIOGRAM...',
+        'OPTIMIZING NEURAL UI...',
+        'SYSTEM READY 🚀'
+      ];
+
+      let pct = 0;
+      const bootTimer = setInterval(() => {
+        pct += Math.floor(Math.random() * 16) + 9;
+        if (pct > 100) pct = 100;
+        preFill.style.width = `${pct}%`;
+        preStatus.textContent = stages[Math.min(Math.floor((pct / 100) * stages.length), stages.length - 1)];
+
+        if (pct === 100) {
+          clearInterval(bootTimer);
+          setTimeout(() => {
+            preloader.classList.add('done');
+            startRoleTyping();
+          }, 260);
+        }
+      }, 55);
+
+      /* ======================================================================
+         2. TEMA ALMASHTIRGICH (GOLD / CYAN / PURPLE)
+         ====================================================================== */
+      const themeDots = document.querySelectorAll('.theme-dot');
+      themeDots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          const theme = dot.getAttribute('data-set-theme');
+          document.documentElement.setAttribute('data-theme', theme);
+          themeDots.forEach(d => d.classList.remove('active'));
+          dot.classList.add('active');
+          showToast(`🎨 Rang rejimi: ${theme.toUpperCase()}`);
+        });
+      });
+
+      /* ======================================================================
+         3. SCROLL PROGRESS, NAVBAR & MOBIL MENYU
+         ====================================================================== */
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const scrollBar = document.getElementById('scroll-progress');
+      const navbar = document.getElementById('navbar');
+      const toTop = document.getElementById('to-top');
+
+      window.addEventListener('scroll', () => {
+        const sy = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        scrollBar.style.width = `${max > 0 ? (sy / max) * 100 : 0}%`;
+        navbar.classList.toggle('compact', sy > 50);
+        toTop.classList.toggle('visible', sy > 450);
+      }, { passive: true });
+
+      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      const burger = document.getElementById('burger');
+      const drawer = document.getElementById('mobile-drawer');
+      burger.addEventListener('click', () => drawer.classList.toggle('open'));
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+      /* ======================================================================
+         4. SPOTLIGHT KARTOCHKA EFFEKTI (SICHQONCHA YORUG'LIGI)
+         ====================================================================== */
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      /* ======================================================================
+         5. HERO TYPING EFFEKTI
+         ====================================================================== */
+      function startRoleTyping() {
+        const el = document.getElementById('typed-role');
+        const words = [
+          'Python Backend Developer',
+          'FastAPI & Django Architect',
+          'Telegram Bot Creator (Aiogram)',
+          'AI & Automation Engineer'
+        ];
+        let wi = 0, ci = 0, del = false;
+
+        function loop() {
+          const word = words[wi];
+          el.textContent = del ? word.slice(0, --ci) : word.slice(0, ++ci);
+          let delay = del ? 35 : 65;
+
+          if (!del && ci === word.length) {
+            delay = 1900;
+            del = true;
+          } else if (del && ci === 0) {
+            del = false;
+            wi = (wi + 1) % words.length;
+            delay = 350;
+          }
+          setTimeout(loop, delay);
+        }
+        loop();
+      }
+
+      /* ======================================================================
+         6. INTERAKTIV MINI-IDE (TABLAR + KODNI ISHGA TUSHIRISH)
+         ====================================================================== */
+      const ideCode = document.getElementById('ide-code');
+      const ideOutput = document.getElementById('ide-output');
+      const ideRunBtn = document.getElementById('ide-run');
+      let currentFile = 'men';
+
+      const files = {
+        men: {
+          code: `<span class="c-key">class</span> <span class="c-cls">backenddasturchi</span>:
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(<span class="c-self">self</span>):
+        <span class="c-self">self</span>.role = <span class="c-str">"Backend Developer"</span>
+        <span class="c-self">self</span>.stack = [<span class="c-str">"Python"</span>, <span class="c-str">"FastAPI"</span>, <span class="c-str">"Django"</span>]
+        <span class="c-self">self</span>.bots = <span class="c-str">"Aiogram 3.x + Payments"</span>
+
+    <span class="c-key">def</span> <span class="c-fn">start</span>(<span class="c-self">self</span>):
+        <span class="c-key">return</span> <span class="c-str">"🚀 Keling, kuchli loyiha quramiz!"</span>
+
+dev = <span class="c-cls">backenddasturchi</span>()
+<span class="c-fn">print</span>(dev.<span class="c-fn">start</span>())`,
+          output: '🚀 Keling, kuchli loyiha quramiz! [Exit code 0 · 12ms]'
+        },
+        api: {
+          code: `<span class="c-key">from</span> fastapi <span class="c-key">import</span> <span class="c-cls">FastAPI</span>
+
+app = <span class="c-cls">FastAPI</span>(title=<span class="c-str">"UzbPython API"</span>)
+
+<span class="c-dec">@app.get</span>(<span class="c-str">"/api/v1/status"</span>)
+<span class="c-key">async def</span> <span class="c-fn">health_check</span>():
+    <span class="c-key">return</span> {
+        <span class="c-str">"developer"</span>: <span class="c-str">"@backenddasturchi"</span>,
+        <span class="c-str">"status"</span>: <span class="c-str">"online"</span>,
+        <span class="c-str">"uptime"</span>: <span class="c-num">99.98</span>
+    }`,
+          output: '200 OK → {"developer": "@backenddasturchi", "status": "online"}'
+        },
+        bot: {
+          code: `<span class="c-key">from</span> aiogram <span class="c-key">import</span> <span class="c-cls">Router</span>, types
+<span class="c-key">from</span> aiogram.filters <span class="c-key">import</span> <span class="c-cls">CommandStart</span>
+
+router = <span class="c-cls">Router</span>()
+
+<span class="c-dec">@router.message</span>(<span class="c-cls">CommandStart</span>())
+<span class="c-key">async def</span> <span class="c-fn">welcome</span>(msg: types.<span class="c-cls">Message</span>):
+    <span class="c-key">await</span> msg.<span class="c-fn">answer</span>(
+        <span class="c-str">"Salom! Kanal: @python_dasturlash_2026 🐍"</span>
+    )`,
+          output: '🤖 Bot ishga tushdi! Webhook: active (polling 18ms)'
+        }
+      };
+
+      function loadIdeFile(name) {
+        currentFile = name;
+        ideCode.innerHTML = files[name].code;
+        ideOutput.textContent = `› ${name}.py tayyor. "▶ Run" tugmasini bosing.`;
+      }
+      loadIdeFile('men');
+
+      document.querySelectorAll('.ide-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.ide-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          loadIdeFile(tab.getAttribute('data-file'));
+        });
+      });
+
+      ideRunBtn.addEventListener('click', () => {
+        ideOutput.textContent = '⏳ Running...';
+        setTimeout(() => {
+          ideOutput.textContent = `✓ ${files[currentFile].output}`;
+        }, 320);
+      });
+
+      /* ======================================================================
+         7. JONLI O'ZBEKISTON SOATI VA SERVER TELEMETRIYASI
+         ====================================================================== */
+      const clockEl = document.getElementById('uz-clock');
+      const pingEl = document.getElementById('ping-val');
+      const sparkEl = document.getElementById('sparkline');
+
+      for (let i = 0; i < 18; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'spark-bar';
+        bar.style.height = `${Math.floor(Math.random() * 65) + 25}%`;
+        sparkEl.appendChild(bar);
+      }
+
+      function updateTelemetry() {
+        const now = new Date();
+        const uzTime = new Intl.DateTimeFormat('uz-UZ', {
+          timeZone: 'Asia/Tashkent',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(now);
+        clockEl.textContent = uzTime;
+      }
+      updateTelemetry();
+      setInterval(updateTelemetry, 1000);
+
+      setInterval(() => {
+        const bars = sparkEl.querySelectorAll('.spark-bar');
+        bars.forEach(b => {
+          b.style.height = `${Math.floor(Math.random() * 70) + 20}%`;
+        });
+        pingEl.textContent = `${Math.floor(Math.random() * 9) + 10}ms`;
+      }, 1800);
+
+      /* ======================================================================
+         8. SCROLL REVEAL, HISOBLAGICH VA SKILL BAR ANIMATSIYALARI
+         ====================================================================== */
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+
+            // Hisoblagichlar
+            entry.target.querySelectorAll('.counter').forEach(c => {
+              if (c.dataset.done) return;
+              c.dataset.done = '1';
+              const target = +c.getAttribute('data-target');
+              const start = performance.now();
+              function step(t) {
+                const p = Math.min((t - start) / 1400, 1);
+                c.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+                if (p < 1) requestAnimationFrame(step);
+                else c.textContent = target;
+              }
+              requestAnimationFrame(step);
+            });
+
+            // Skill barlar
+            entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+              bar.style.width = bar.getAttribute('data-width');
+            });
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      /* ======================================================================
+         9. KUCHAYTIRILGAN JONLI TERMINAL + MATRIX EASTER EGG
+         ====================================================================== */
+      const termBody = document.getElementById('term-body');
+      const termOutput = document.getElementById('term-output');
+      const termForm = document.getElementById('term-form');
+      const termInput = document.getElementById('term-input');
+      const cmdHistory = [];
+      let historyIdx = -1;
+
+      const jokes = [
+        '🐍 Nega Python dasturchilar ko‘zoynak taqishadi? Chunki ular C# (see sharp) qila olmaydilar!',
+        '🤖 0 va 1 barga kiribdi. 1 aytibdi: "Menga suv bering, faqat None bo‘lmasin!"',
+        '⚡ Backend dasturchi uxlamaydi — u shunchaki time.sleep(28800) rejimiga o‘tadi.',
+        '🐛 Kodda xato yo‘q bo‘lsa, demak hali uni production serverga chiqarmagansiz!'
+      ];
+
+      const commands = {
+        help: () => `
+          <span class="t-accent">Mavjud buyruqlar:</span><br/>
+          • <b>neofetch</b> — Tizim va dasturchi haqida vizual ma'lumot<br/>
+          • <b>whoami</b> — Men haqimda qisqacha<br/>
+          • <b>skills</b> — Texnologiyalar to'plami<br/>
+          • <b>projects</b> — Asosiy loyihalarim<br/>
+          • <b>telegram</b> — Telegram kanalim<br/>
+          • <b>joke</b> — Dasturchilar hazili 😄<br/>
+          • <b>matrix</b> — Yashirin Matrix effekti ⚡<br/>
+          • <b>clear</b> — Terminalni tozalash
+        `,
+        neofetch: () => `<pre style="color: var(--accent); line-height: 1.35; margin: 6px 0;">
+   ██████╗ ██╗   ██╗   <span style="color:#fff">uzbpython212@server</span>
+   ██╔══██╗╚██╗ ██╔╝   <span style="color:#64748b">-------------------</span>
+   ██████╔╝ ╚████╔╝    <span style="color:#00f5d4">OS:</span> Ubuntu 24.04 LTS
+   ██╔═══╝   ╚██╔╝     <span style="color:#00f5d4">Role:</span> Backend Developer
+   ██║        ██║      <span style="color:#00f5d4">Stack:</span> Python, FastAPI, Django
+   ╚═╝        ╚═╝      <span style="color:#00f5d4">Bots:</span> Aiogram 3.x</pre>`,
+        whoami: () => `Men <b>@backenddasturchi</b> — Python Backend dasturchiman. Yuqori yuklamali API va Telegram botlar yarataman.`,
+        skills: () => `<span class="t-accent">Stack:</span> Python 3.12, FastAPI, Django REST, Aiogram 3, PostgreSQL, Redis, Docker, Nginx, Git.`,
+        projects: () => `1. 🛒 To'lovli E-Commerce Telegram Bot<br/>2. ⚡ High-Load FastAPI / Django Backend<br/>3. 🧠 AI Assistant & Kontent Generatsiya Boti`,
+        telegram: () => `📢 Kanal: <a href="https://t.me/python_dasturlash_2026" target="_blank" rel="noopener">t.me/python_dasturlash_2026</a> · Shaxsiy: <a href="https://t.me/backenddasturchi" target="_blank" rel="noopener">@backenddasturchi</a>`,
+        joke: () => jokes[Math.floor(Math.random() * jokes.length)],
+        matrix: () => {
+          triggerMatrixRain();
+          return `<span style="color:#4ade80">⚡ MATRIX REJIMI YOQILDI! (5 soniya)</span>`;
+        }
+      };
+
+      function printLine(html) {
+        const div = document.createElement('div');
+        div.className = 'term-line';
+        div.innerHTML = html;
+        termOutput.appendChild(div);
+        termBody.scrollTop = termBody.scrollHeight;
+      }
+
+      printLine(`<span class="t-muted">backenddasturchi OS v2.6 ga xush kelibsiz!</span> <span class="t-accent">help</span> <span class="t-muted">yoki</span> <span class="t-accent">neofetch</span> <span class="t-muted">deb yozing.</span>`);
+
+      function runCmd(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd) return;
+        cmdHistory.unshift(raw.trim());
+        historyIdx = -1;
+
+        printLine(`<span class="t-user">uzbpython212</span><span class="t-muted">@</span><span class="t-host">server</span><span class="t-muted">:~$</span> ${raw.replace(/</g, '&lt;')}`);
+
+        if (cmd === 'clear') {
+          termOutput.innerHTML = '';
+          return;
+        }
+        if (commands[cmd]) {
+          printLine(commands[cmd]());
+        } else {
+          printLine(`<span class="t-err">zsh: buyruq topilmadi: ${cmd.replace(/</g, '&lt;')}</span> — Yordam uchun <span class="t-accent">help</span> yozing.`);
+        }
+      }
+
+      termForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runCmd(termInput.value);
+        termInput.value = '';
+      });
+
+      termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp' && cmdHistory.length) {
+          e.preventDefault();
+          historyIdx = Math.min(historyIdx + 1, cmdHistory.length - 1);
+          termInput.value = cmdHistory[historyIdx];
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          historyIdx = Math.max(historyIdx - 1, -1);
+          termInput.value = historyIdx === -1 ? '' : cmdHistory[historyIdx];
+        }
+      });
+
+      termBody.addEventListener('click', () => termInput.focus());
+      document.querySelectorAll('.term-chips button').forEach(b => {
+        b.addEventListener('click', () => runCmd(b.getAttribute('data-cmd')));
+      });
+
+      /* ======================================================================
+         10. MATRIX YOMG'IRI (EASTER EGG)
+         ====================================================================== */
+      const mCanvas = document.getElementById('matrix-canvas');
+      const mCtx = mCanvas.getContext('2d');
+      let matrixTimer;
+
+      function triggerMatrixRain() {
+        mCanvas.width = window.innerWidth;
+        mCanvas.height = window.innerHeight;
+        mCanvas.classList.add('active');
+        const cols = Math.floor(mCanvas.width / 18);
+        const drops = Array(cols).fill(1);
+        const chars = 'PYTHON01FASTAPIAIOGRAM<>_';
+
+        clearInterval(matrixTimer);
+        matrixTimer = setInterval(() => {
+          mCtx.fillStyle = 'rgba(3, 4, 8, 0.1)';
+          mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+          mCtx.fillStyle = '#00f5d4';
+          mCtx.font = '15px JetBrains Mono';
+          drops.forEach((y, i) => {
+            const ch = chars[Math.floor(Math.random() * chars.length)];
+            mCtx.fillText(ch, i * 18, y * 18);
+            if (y * 18 > mCanvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+          });
+        }, 42);
+
+        setTimeout(() => {
+          mCanvas.classList.remove('active');
+          setTimeout(() => clearInterval(matrixTimer), 600);
+        }, 4800);
+      }
+
+      /* ======================================================================
+         11. NUSXALASH VA TOAST
+         ====================================================================== */
+      const toastEl = document.getElementById('toast');
+      let tTimer;
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add('show');
+        clearTimeout(tTimer);
+        tTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      document.getElementById('copy-btn').addEventListener('click', (e) => {
+        const val = e.currentTarget.getAttribute('data-copy');
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`✅ Nusxalandi: ${val}`);
+      });
+
+      /* ======================================================================
+         12. INTERAKTIV YULDUZLI VA TARMOG'LI FON CANVAS
+         ====================================================================== */
+      const sCanvas = document.getElementById('space-canvas');
+      const sCtx = sCanvas.getContext('2d');
+      let sw, sh, nodes = [];
+      let pointer = { x: -999, y: -999 };
+
+      function initSpace() {
+        sw = sCanvas.width = window.innerWidth;
+        sh = sCanvas.height = window.innerHeight;
+        const count = Math.min(Math.floor((sw * sh) / 16000), 85);
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * sw,
+          y: Math.random() * sh,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.6
+        }));
+      }
+
+      window.addEventListener('resize', initSpace);
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      initSpace();
+
+      function drawSpace() {
+        sCtx.clearRect(0, 0, sw, sh);
+        const accentRgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > sw) n.vx *= -1;
+          if (n.y < 0 || n.y > sh) n.vy *= -1;
+
+          sCtx.beginPath();
+          sCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          sCtx.fillStyle = `rgba(${accentRgb}, 0.45)`;
+          sCtx.fill();
+
+          // Sichqonchaga bog'lanish
+          const mdx = n.x - pointer.x;
+          const mdy = n.y - pointer.y;
+          const mdist = Math.hypot(mdx, mdy);
+          if (mdist < 160) {
+            sCtx.beginPath();
+            sCtx.moveTo(n.x, n.y);
+            sCtx.lineTo(pointer.x, pointer.y);
+            sCtx.strokeStyle = `rgba(${accentRgb}, ${(1 - mdist / 160) * 0.25})`;
+            sCtx.lineWidth = 0.9;
+            sCtx.stroke();
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const n2 = nodes[j];
+            const dist = Math.hypot(n.x - n2.x, n.y - n2.y);
+            if (dist < 120) {
+              sCtx.beginPath();
+              sCtx.moveTo(n.x, n.y);
+              sCtx.lineTo(n2.x, n2.y);
+              sCtx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / 120) * 0.06})`;
+              sCtx.lineWidth = 0.7;
+              sCtx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(drawSpace);
+      }
+      drawSpace();
+    });
+  </script>
 </body>
 </html>

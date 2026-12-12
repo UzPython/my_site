@@ -315,9 +315,9 @@ $("#copy-btn").addEventListener("click", (e) => copyText(e.currentTarget.dataset
    ========================================= */
 const LINKS = {
   telegram: "https://t.me/python_dasturlash_2026",
-  instagram: "https://www.instagram.com/backenddasturchi/",
+  instagram: "https://www.instagram.com/whiskerai.lab/reels/",
   github: "https://github.com/UzPython",
-  contact: "https://t.me/UzbPython212",
+  contact: "https://t.me/backenddasturchi",
 };
 const term = $("#live-term");
 const termBody = $("#term-body");
@@ -356,7 +356,7 @@ const commands = {
     `  <span class="t-green">echo</span> [matn] — matnni qaytarish`,
     `  <span class="t-green">clear</span>       — ekranni tozalash`,
   ],
-  whoami: () => [`<span class="t-yellow">@UzbPython212</span> — Python backend dasturchi 🐍`, "Saytlarning ichki qismi va Telegram botlar — mening ishim."],
+  whoami: () => [`<span class="t-yellow">@backenddasturchi</span> — Python backend dasturchi 🐍`, "Saytlarning ichki qismi va Telegram botlar — mening ishim."],
   about: () => [
     "Men Python backend dasturchiman.",
     "Saytlarning ichki qismini (backend) qilaman: server, API, ma'lumotlar bazasi.",
@@ -374,7 +374,7 @@ const commands = {
   },
   instagram: () => {
     window.open(LINKS.instagram, "_blank", "noopener");
-    return [`<span class="t-green">✓</span> Instagram ochilmoqda... ${link(LINKS.instagram, "@backenddasturchi")}`];
+    return [`<span class="t-green">✓</span> Instagram Reels ochilmoqda... ${link(LINKS.instagram, "@whiskerai.lab")}`];
   },
   github: () => {
     window.open(LINKS.github, "_blank", "noopener");
@@ -382,11 +382,11 @@ const commands = {
   },
   contact: () => {
     window.open(LINKS.contact, "_blank", "noopener");
-    return [`<span class="t-green">✓</span> Telegram'da yozing: ${link(LINKS.contact, "@UzbPython212")}`];
+    return [`<span class="t-green">✓</span> Telegram'da yozing: ${link(LINKS.contact, "@backenddasturchi")}`];
   },
   copy: () => {
-    copyText("@UzbPython212");
-    return [`<span class="t-green">✓</span> @UzbPython212 nusxalandi`];
+    copyText("@backenddasturchi");
+    return [`<span class="t-green">✓</span> @backenddasturchi nusxalandi`];
   },
   joke: () => [`<span class="t-pink">${jokes[(Math.random() * jokes.length) | 0]}</span>`],
   python: () => [
@@ -398,7 +398,7 @@ const commands = {
   ],
   date: () => [new Date().toLocaleString("uz-UZ")],
   ls: () => [`<span class="t-host">loyihalar/</span>  <span class="t-host">botlar/</span>  men.py  kanal.txt  instagram.txt  github.txt`],
-  sudo: () => [`<span class="t-red">Ruxsat yo'q:</span> bu yerda faqat @UzbPython212 sudo qila oladi 😎`],
+  sudo: () => [`<span class="t-red">Ruxsat yo'q:</span> bu yerda faqat @backenddasturchi sudo qila oladi 😎`],
   salom: () => [`Va alaykum assalom! 👋 <span class="t-muted">help</span> deb yozib ko'ring.`],
   hello: () => commands.salom(),
   exit: () => [`Chiqish yo'q — kod yozishda davom etamiz 🚀`],
@@ -429,7 +429,7 @@ function runCommand(raw) {
   if (name === "clear") { termOut.innerHTML = ""; return; }
   if (name === "echo") { printLines([esc(args.join(" "))]); return; }
   if (name === "cat") {
-    printLines([args[0] === "men.py" ? `<span class="t-green">print("Salom, men @UzbPython212!")</span>` : `<span class="t-red">cat:</span> ${esc(args[0] || "")}: fayl topilmadi`]);
+    printLines([args[0] === "men.py" ? `<span class="t-green">print("Salom, men @backenddasturchi!")</span>` : `<span class="t-red">cat:</span> ${esc(args[0] || "")}: fayl topilmadi`]);
     return;
   }
   if (commands[name]) printLines(commands[name]());
@@ -437,7 +437,7 @@ function runCommand(raw) {
 }
 
 printLines([
-  `<span class="t-yellow">UzbPython212 OS</span> <span class="t-muted">v2026.1 — Python 3.13</span>`,
+  `<span class="t-yellow">backenddasturchi OS</span> <span class="t-muted">v2026.1 — Python 3.13</span>`,
   `Xush kelibsiz! Boshlash uchun <span class="t-green">help</span> deb yozing yoki pastdagi tugmalarni bosing.`,
   "",
 ]);
